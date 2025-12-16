@@ -1,0 +1,23 @@
+name: Network_Instances_LLDP
+topology:
+  kinds:
+    nokia_srlinux:
+      image: ghcr.io/nokia/srlinux
+    linux:
+      image: ghcr.io/lldpd/lldpd:latest
+  nodes:
+    leaf1:
+      kind: nokia_srlinux
+      type: ixr-d3
+    PC1:
+      kind: linux
+    PC2:
+      kind: linux
+    PC3:
+      kind: linux
+
+  links:
+    - endpoints: [ "leaf1:ethernet-1/2", "PC1:eth1" ]
+    - endpoints: [ "leaf1:ethernet-1/1", "PC2:eth1" ]
+    - endpoints: [ "leaf1:ethernet-1/3", "PC3:eth1" ]
+
